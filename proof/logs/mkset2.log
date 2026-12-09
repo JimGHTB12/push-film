@@ -1,0 +1,16 @@
+world base 19.4 s 109.149696 Mtri 4.965796928 GB
+populated 112.1 {'moss': 84777, 'mosslow': 7018, 'spore': 3562, 'grit': 161633, 'pebble': 19574, 'shroom': 726, 'clover': 1935, 'dew': 988, 'grass': 142866, 'tallgrass': 15555, 'fern': 1885, 'bigshroom': 763, 'stone': 2003, 'post': 182, 'post2': 1688, 'house': 46, 'cityhouse': 7420, 'tower': 428, 'bigtower': 40, 'tree': 492, 'treeshroom': 972, 'folk': 1001, 'conifer': 14163, 'grove': 3107, 'titanshroom': 1163, 'crag': 24082, 'farm': 855}
+lamps 33728 max cell 79
+finished: unique Mtri 115.254892 instanced Gtri 1.04621126 mem GB 5.32760632
+built in 133.2
+0 19.3 128 6 14
+10 11.8 128 8 130
+20 73.4 96 6 260
+30 35.9 96 6 394
+40 107.2 64 8 497
+50 28.8 96 6 646
+60 93.2 96 6 746
+70 31.5 128 6 820
+80 32.7 64 6 910
+90 4.5 64 6 1042
+100 62.1 64 6 1154

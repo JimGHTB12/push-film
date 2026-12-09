@@ -1,0 +1,21 @@
+marks {'SH': 74.48597526461435, 'GO': 79.68597526460937, 'SUN': 89.15895200429203, 'DOWN': 92.38317379893194, 'DV': 91.3831737989329, 'HM': 103.88317379892091, 'OPN': 108.8831737989161, 'OFF': 110.38317379891467, 'EC': 114.88317379891035, 'END': 119.46666666666667}
+notes [98, 96, 93, 89, 93, 89, 86, 84, 82, 81, 77, 79, 77, 72, 69, 72, 67, 64, 67, 64, 62, 57, 58, 53, 50, 55, 50, 48, 45, 41, 45, 41, 40, 38, 33, 34, 31, 28, 26]
+  LRA:   9.2 LU  FTPK: -33.0 -34.0 dBFS  TPK:  -1.5  -1.5 dBFS
+[Parsed_ebur128_0 @ 0x5c495786d640] t: 119.4      TARGET:-23 LUFS    M: -38.4 S: -15.4     I: -13.9 LUFS       LRA:   9.1 LU  FTPK: -41.2 -40.5 dBFS  TPK:  -1.5  -1.5 dBFS
+[out#0/null @ 0x5c4957826280] video:0kB audio:22400kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:01:59.40 bitrate=N/A speed= 240x    
+[Parsed_ebur128_0 @ 0x5c495786d640] Summary:
+
+  Integrated loudness:
+    I:         -13.9 LUFS
+    Threshold: -24.1 LUFS
+
+  Loudness range:
+    LRA:         9.1 LU
+    Threshold: -34.1 LUFS
+    LRA low:   -19.7 LUFS
+    LRA high:  -10.5 LUFS
+
+  True peak:
+    Peak:       -1.5 dBFS
+

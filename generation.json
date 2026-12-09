@@ -1,0 +1,100 @@
+{
+  "label": "Opus 5.5 (Claude Code, xhigh)",
+  "film_title": "PUSH",
+  "date": "2026-12-08",
+  "harness": "Claude Code (via T3 Code remote linked environment on Google Colab G4), as a delegated session",
+  "model_requested": "claude-opus-5-5",
+  "model_reported": "claude-opus-5-5",
+  "reasoning_effort": "xhigh",
+  "skill_used": "make-the-film",
+  "build_time_minutes": 857,
+  "wall_clock_minutes": 888,
+  "runs": [
+    {
+      "run": 1,
+      "purpose": "initial build: custom C++/CUDA/OptiX path tracer, 530-pair denoiser training, master render, sound synthesis, and first full cut (119.5 s)",
+      "started_utc": "2026-12-08T06:15:30Z",
+      "completed_utc": "2026-12-08T16:22:38Z",
+      "duration_minutes": 607
+    },
+    {
+      "run": 2,
+      "purpose": "revision 1: fix ladybug-domino contact clipping across opening frames 106-279 (3.5-9.3 s)",
+      "started_utc": "2026-12-08T16:38:45Z",
+      "completed_utc": "2026-12-08T17:15:31Z",
+      "duration_minutes": 37
+    },
+    {
+      "run": 3,
+      "purpose": "revision 2: faster hook, lit ladybug opening, side-on space swoop, molten slab crack climax, gold sunrise burst, cloud shockwave dive, full regrade, and expanded score (107.1 s)",
+      "started_utc": "2026-12-08T17:15:32Z",
+      "completed_utc": "2026-12-08T19:23:14Z",
+      "duration_minutes": 128
+    },
+    {
+      "run": 4,
+      "purpose": "revision 3: social watch-through pacing overhaul to 71.73 s (2,152 frames), keeping background life at natural speed while tightening chain strikes to 0.5-0.8 s before stretching to 2.65 s for giants, plus retimed punchy sound",
+      "started_utc": "2026-12-08T19:38:31Z",
+      "completed_utc": "2026-12-08T21:03:52Z",
+      "duration_minutes": 85
+    }
+  ],
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB VRAM, driver 580.82.07, CUDA 13.0)",
+  "cpu": "48 vCPUs (AMD EPYC 9B45), 176 GiB RAM (Google Colab Pro+ G4)",
+  "renderer": "Custom C++/CUDA/OptiX path tracer (src/dev.cu, src/rt.cpp, src/*.h) with a custom neural denoiser trained on 530 pairs of the film's own renders (cache/dn.pt), Python scene/population/camera/grading pipeline (py/), and procedural sound synthesis (py/sound.py)",
+  "scene_scale": {
+    "domino_count": 38,
+    "monolith_count_with_slab": 39,
+    "domino_0_height_m": 0.012,
+    "domino_37_height_m": 39314.96,
+    "slab_height_m": 86492.91,
+    "continuous_scale_ratio": 7207743,
+    "orders_of_magnitude": 6.86,
+    "radial_span_m": [
+      0.0189,
+      97200.0
+    ],
+    "unique_triangles": 151823980,
+    "instanced_triangles": 1082788768,
+    "gpu_bvh_memory_gb": 7.0,
+    "static_lamps": 33729,
+    "dynamic_disc_lights_cap": 4000,
+    "static_scatter_instances": 498923,
+    "static_objects_with_groves_expanded": 576598,
+    "rooftop_plants_on_dominoes_15_30": 5092
+  },
+  "code": {
+    "src_cpp_cuda": {
+      "files": 9,
+      "lines": 377,
+      "bytes": 57414
+    },
+    "py_pipeline": {
+      "files": 39,
+      "lines": 1701,
+      "bytes": 163299
+    },
+    "trained_denoiser": {
+      "file": "cache/dn.pt",
+      "bytes": 5993925
+    }
+  },
+  "video": {
+    "share_file": "push_share.mp4",
+    "share_bytes": 84032591,
+    "share_bitrate_bps": 9371580,
+    "master_file": "film.mp4 (excluded from git due to GitHub 100 MB file limit)",
+    "master_bytes": 148282545,
+    "master_sha256": "873612f4fd591283747f0f422f85f991f4a6d52b7383cf626d50448b8dd4c65a",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 2152,
+    "duration_seconds": 71.73,
+    "codec": "H.264 High (yuv420p, bt709)",
+    "audio": "AAC-LC stereo 48 kHz (master 320 kbps, share 192 kbps), -13.9 LUFS, LRA 9.5 LU, true peak -1.6 dBFS",
+    "decode_errors": 0
+  },
+  "notes": "100% of renderer, scene, denoiser, grading, and sound code was written by Claude Opus 5.5 (effort: xhigh) in a single delegated Claude Code session across four runs on an unshared Google Colab G4 (RTX PRO 6000 Blackwell). The coordinating agent (Gemini 4 Neon) wrote none of the film's code: it launched the session using film-launch, relayed James's three follow-up notes, pulled the finished artifacts and proof evidence over the Jupyter API, verified decode/loudness/frames locally, and generated thumbnail.png, contact_sheet.jpg, stills/, push_share.mp4, and proof/SHA256SUMS.txt.",
+  "not_in_repo": "film.mp4 (148.3 MB CRF-18 master, exceeds GitHub's 100 MB per-file limit), third_party/optix-dev/ (NVIDIA proprietary OptiX SDK headers; clone https://github.com/NVIDIA/optix-dev into third_party/optix-dev before running src/build.sh), dev.optixir and librt.so (Linux CUDA/OptiX binaries rebuilt by src/build.sh), frames/ (~26-45 GB scene-linear HDR .npy frame cache rebuilt by py/master.py), cache/dn/ (~6.8 GB denoiser training pairs rebuilt by py/mkset.py), and intermediate out/workprint*.mp4 & out/film_cut*.mp4 cuts."
+}
